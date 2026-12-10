@@ -2,6 +2,7 @@ export const site = {
   name: "Novra AI",
   url: "https://novraai.dev",
   email: "help@novraai.dev",
+  hotelPath: "/hotel-reservations",
   location: "Georgia",
   bookingUrl: "https://calendly.com/novruzovvusal364/new-meeting",
 } as const;

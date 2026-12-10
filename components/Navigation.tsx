@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { primaryNavigation } from "@/lib/site";
+import { primaryNavigation, site } from "@/lib/site";
 
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -14,7 +14,7 @@ export default function Navigation() {
         aria-label="Main navigation"
       >
         <Link
-          href="/"
+          href={site.hotelPath}
           className="text-lg font-bold tracking-tight text-white"
           onClick={() => setMobileOpen(false)}
         >

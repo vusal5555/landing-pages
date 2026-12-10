@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Link href="/" className="text-lg font-bold tracking-tight text-white">
+            <Link href={site.hotelPath} className="text-lg font-bold tracking-tight text-white">
               Novra <span className="text-emerald-300">AI</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-zinc-400">

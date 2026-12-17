@@ -1,17 +1,15 @@
-import type { Metadata } from "next";
 import {
   PageHero,
   SectionHeading,
   SiteShell,
 } from "@/components/Marketing";
-import { site } from "@/lib/site";
+import { hotelPageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Novra AI for a hotel enquiry and revenue recovery product demo or customer support.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = hotelPageMetadata(
+  "/contact",
+  "Contact",
+  "Contact Novra AI for a hotel enquiry and revenue recovery product demo or customer support.",
+);
 
 export default function ContactPage() {
   return (

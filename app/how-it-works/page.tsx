@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import {
   CTASection,
   PageHero,
   SectionHeading,
   SiteShell,
 } from "@/components/Marketing";
+import { hotelPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "How It Works",
-  description:
-    "See how Novra AI connects configured hotel enquiry sources, processes messages, supports follow-up, and tracks available outcomes.",
-  alternates: { canonical: "/how-it-works" },
-};
+export const metadata = hotelPageMetadata(
+  "/how-it-works",
+  "How It Works",
+  "See how Novra AI connects configured hotel enquiry sources, processes messages, supports follow-up, and tracks available outcomes.",
+);
 
 const steps = [
   {

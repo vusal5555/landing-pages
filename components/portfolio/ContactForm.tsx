@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { budgets, profile, projectTypes } from "@/data/portfolio";
+import { budgets, projectTypes } from "@/data/consulting";
+import { profile } from "@/data/portfolio";
 import { Icon } from "./Icon";
 
 const subscribe = () => () => {};
@@ -26,11 +27,11 @@ export default function ContactForm() {
         return;
       }
     }
-    const subject = `Portfolio enquiry: ${get("type")}`;
+    const subject = `Novra AI consulting enquiry: ${get("type")}`;
     const body = [
       `Name: ${get("name")}`,
       `Reply-to: ${get("email")}`,
-      `Project type: ${get("type")}`,
+      `Engagement type: ${get("type")}`,
       `Estimated budget: ${get("budget")}`,
       "",
       get("description"),
@@ -40,17 +41,17 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="pf-contact-form pf-surface" onSubmit={prepare} onChange={(event) => {
+    <form id="contact-form" tabIndex={-1} aria-labelledby="contact-form-title" className="pf-contact-form pf-surface" onSubmit={prepare} onChange={(event) => {
       const field = event.target;
       if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity("");
       setDraft(null);
       setStatus("");
     }}>
-      <h3>Tell me about your project</h3>
+      <h3 id="contact-form-title">Tell us about your project</h3>
       <div className="pf-form-grid">
         <label>Name <input name="name" autoComplete="name" required maxLength={100} /></label>
         <label>Email <input name="email" type="email" autoComplete="email" required maxLength={150} /></label>
-        <label>Project type <select name="type" required defaultValue=""><option value="" disabled>Select a project type</option>{projectTypes.map((type) => <option key={type}>{type}</option>)}</select></label>
+        <label>Engagement type <select name="type" required defaultValue=""><option value="" disabled>Select an engagement type</option>{projectTypes.map((type) => <option key={type}>{type}</option>)}</select></label>
         <label>Estimated budget (USD) <select name="budget" defaultValue={budgets[0]}>{budgets.map((budget) => <option key={budget}>{budget}</option>)}</select></label>
       </div>
       <label>Project description <textarea name="description" rows={4} required maxLength={1500} placeholder="What are you trying to build or improve?" /></label>

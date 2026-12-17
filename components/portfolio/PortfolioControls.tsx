@@ -2,9 +2,10 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import BookingLink from "./BookingLink";
 import { Icon } from "./Icon";
 
-const navigation = [["Work", "#work"], ["Playground", "#playground"], ["Experience", "#experience"], ["Services", "#services"], ["About", "#about"]] as const;
+const navigation = [["Home", "#top"], ["Services", "#services"], ["Case Studies", "#case-studies"], ["Pricing", "#pricing"], ["Portfolio", "#work"], ["About", "#about"]] as const;
 
 export function Brand() {
   return <a className="pf-brand" href="#top"><span className="pf-brand-mark" aria-hidden="true"><Icon name="spark" size={21} /></span>Novra<span>AI</span></a>;
@@ -19,14 +20,14 @@ export function PortfolioNav() {
       if (event.key === "Escape" && open) { close(); toggle.current?.focus(); }
     }}>
       <a className="pf-skip" href="#main-content">Skip to content</a>
-      <nav className="pf-container pf-nav" aria-label="Portfolio navigation">
+      <nav className="pf-container pf-nav" aria-label="Main navigation">
         <Brand />
         <button ref={toggle} type="button" className="pf-mobile-toggle" aria-expanded={open} aria-controls="portfolio-nav-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           <Icon name={open ? "close" : "menu"} />
         </button>
         <div className={`pf-nav-links${open ? " pf-nav-open" : ""}`} id="portfolio-nav-links">
           {navigation.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}</a>)}
-          <a className="pf-button pf-button-nav" href="#contact" onClick={close}>Let&apos;s talk <Icon name="external" size={15} /></a>
+          <BookingLink variant="nav" onClick={close}>Book a Call</BookingLink>
         </div>
       </nav>
     </header>

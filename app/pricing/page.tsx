@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   PageHero,
@@ -6,13 +5,13 @@ import {
   SectionHeading,
   SiteShell,
 } from "@/components/Marketing";
+import { hotelPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Novra AI Revenue Recovery System pricing: $2,500 USD per month, a three-month initial commitment, and no one-time setup fee.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata = hotelPageMetadata(
+  "/pricing",
+  "Pricing",
+  "Novra AI Revenue Recovery System pricing: $2,500 USD per month, a three-month initial commitment, and no one-time setup fee.",
+);
 
 const included = [
   "Access to the configured Novra AI Revenue Recovery System",

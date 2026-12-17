@@ -1,6 +1,6 @@
 # Novra AI
 
-The AI engineering portfolio is at `/`. The original hotel enquiry and revenue recovery homepage is at `/hotel-reservations`; its existing product, pricing, demo, and legal routes still work at their original URLs.
+The Applied AI Engineering & Consulting homepage is at `/`. Its case studies, engagement pricing and engineering portfolio are available at `/#case-studies`, `/#pricing` and `/#work`. The original hotel enquiry and revenue recovery homepage is at `/hotel-reservations`; its product, pricing, demo and legal routes still use their original URLs. Hotel product pricing at `/pricing` is separate from consulting pricing at `/#pricing`.
 
 ## Run and verify
 
@@ -8,6 +8,7 @@ The AI engineering portfolio is at `/`. The original hotel enquiry and revenue r
 npm ci
 npm run dev
 npm run lint
+npm exec -- tsc --noEmit
 npm run build
 ```
 
@@ -18,7 +19,11 @@ PLAYWRIGHT_BROWSERS_PATH=0 npm exec --yes --package=playwright@1.65.2 -- playwri
 PLAYWRIGHT_BROWSERS_PATH=0 npm exec --yes --package=playwright@1.65.2 -- sh -c 'node tests/portfolio-smoke.mjs "$(command -v playwright)"'
 ```
 
-Set `PORTFOLIO_URL` if the server is running on another URL. The smoke test does not send an email or book an appointment.
+Open [localhost:3000](http://localhost:3000) for local review. Set `PORTFOLIO_URL` if the test server is running somewhere other than `http://127.0.0.1:3100`. The smoke test does not send an email or book an appointment.
+
+## Update the consulting offer
+
+Edit `data/consulting.ts` for audiences, services, featured commercial case studies and engagement pricing. The contact form uses the engagement names as its project options. The discovery CTAs share the Calendly link in `lib/site.ts`. Keep consulting terms and pricing separate from the hotel product policies and `/pricing`.
 
 ## Add a project
 
@@ -39,4 +44,4 @@ export const metadata = hotelMetadata("/");
 export default HotelReservationsPage;
 ```
 
-Set `site.hotelPath` to `/` in `lib/site.ts` so the hotel brand links point home, remove the now-duplicate `site.hotelPath` entry from `app/sitemap.ts`, and change `/hotel-reservations` to redirect permanently to `/`. If the portfolio should remain available, move its current page to `app/portfolio/page.tsx` first, change that page’s canonical and Open Graph URLs to `/portfolio`, and add `/portfolio` to the sitemap. Rebuild and verify `/`, `/hotel-reservations`, and `/contact#book-a-demo`.
+Set `site.hotelPath` to `/` in `lib/site.ts` so the hotel brand links point home, remove the now-duplicate `site.hotelPath` entry from `app/sitemap.ts`, and change `/hotel-reservations` to redirect permanently to `/`. If the consultancy and portfolio should remain available, move the current homepage to a separate route first, update its canonical and Open Graph URLs, and add the new route to the sitemap. Rebuild and verify `/`, `/hotel-reservations`, and `/contact#book-a-demo`.

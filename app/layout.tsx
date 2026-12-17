@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Geist_Mono } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -14,20 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://novraai.dev"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Novra AI | Hotel Enquiry & Revenue Recovery",
+    default: site.name,
     template: "%s | Novra AI",
-  },
-  description:
-    "AI-powered hotel enquiry processing, follow-up workflows, and revenue recovery support for hospitality teams.",
-  openGraph: {
-    title: "Novra AI | Hotel Enquiry & Revenue Recovery",
-    description:
-      "Turn more existing hotel enquiries into booked revenue with configured AI-powered workflows.",
-    url: "https://novraai.dev",
-    siteName: "Novra AI",
-    type: "website",
   },
   robots: {
     index: true,

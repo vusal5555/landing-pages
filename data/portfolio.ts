@@ -1,7 +1,9 @@
 export const profile = {
   name: "Vusal Novruzov",
+  title: "Founder & Applied AI Engineer",
   email: "vusal@novraai.dev",
   linkedin: "https://www.linkedin.com/in/vusal-novruzovv/",
+  github: "https://github.com/vusal5555",
   youtube: "https://www.youtube.com/@VusalNovruzov55",
 } as const;
 
@@ -120,17 +122,3 @@ export const process = [
   ["Integrate into existing applications", "Connect the workflow to the inboxes, APIs, dashboards, and approval queues people already use."],
   ["Deploy, monitor and optimize", "Track errors and edge cases in production, then use that evidence to guide improvements."],
 ] as const;
-
-export const services = [
-  ["Custom AI Agent Development", "Turn unstructured requests into validated data, decisions, or handoffs your team can act on.", "route"],
-  ["RAG and Knowledge Management Systems", "Make your documents searchable in natural language and give users the source context behind each answer.", "layers"],
-  ["Business Process Automation", "Reduce repetitive triage, data entry, and follow-up while keeping people in control of exceptions.", "activity"],
-  ["AI Integration and Implementation", "Add AI to the software your team already uses, with practical data boundaries and workflows.", "layout"],
-  ["LLM Evaluation and Optimization", "Measure failure modes with labeled examples and make prompt or model changes with evidence.", "search"],
-  ["Full-Stack Software Development", "Build the APIs, data models, and user interfaces needed to turn a prototype into usable software.", "database"],
-  ["AI SaaS Development", "Build an AI product with authentication, organization boundaries, and workflows users can run themselves.", "calendar"],
-  ["Engineering Partnerships for Software Agencies", "Bring AI implementation and evaluation expertise into your delivery team for client projects.", "message"],
-] as const;
-
-export const projectTypes = [...services.map(([name]) => name), "Other / not sure yet"];
-export const budgets = ["Not yet defined", "Under $5,000", "$5,000–$15,000", "$15,000–$30,000", "$30,000+"];

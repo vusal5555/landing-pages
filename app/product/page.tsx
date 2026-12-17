@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   CTASection,
   PageHero,
@@ -6,13 +5,13 @@ import {
   SectionHeading,
   SiteShell,
 } from "@/components/Marketing";
+import { hotelPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Hotel Enquiry & Revenue Recovery Platform",
-  description:
-    "Explore Novra AI's hotel enquiry processing, booking-intent classification, follow-up, routing, and revenue recovery workflow capabilities.",
-  alternates: { canonical: "/product" },
-};
+export const metadata = hotelPageMetadata(
+  "/product",
+  "Hotel Enquiry & Revenue Recovery Platform",
+  "Explore Novra AI's hotel enquiry processing, booking-intent classification, follow-up, routing, and revenue recovery workflow capabilities.",
+);
 
 const capabilities = [
   {
